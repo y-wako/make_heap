@@ -1,0 +1,43 @@
+import math
+
+data = [5, 13, 36, 8, 2, 2, 34, 63, 32, 1, 23, 9, 16, 24, 54]
+heap = []
+hnum = len(data)
+
+def make_heap(data, heap, hnum):
+    for i in range(hnum):
+        heap.append(data[i])
+        k = i
+        while k > 0:
+            if heap[k] > heap[parent(k)]:
+                swap(heap, k, parent(k))
+                k = parent(k)
+            else:
+                break
+
+def swap(heap, i, j):
+    heap[i], heap[j] = heap[j], heap[i]
+
+def parent(i):
+    return (i - 1) // 2
+
+def lchild(i):
+    return 2 * i + 1
+
+def rchild(i):
+    return 2 * i + 2
+
+make_heap(data, heap, hnum)
+
+print("整列後の配列 =>", heap)
+
+# 木構造として整形して出力
+print("木構造 =>")
+j = 0
+while True:
+    start = 2**j - 1
+    end = 2**(j + 1) - 1
+    if start >= len(heap):
+        break
+    print(heap[start:end])
+    j += 1
